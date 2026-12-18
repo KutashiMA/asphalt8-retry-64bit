@@ -78,7 +78,7 @@ class Library(private val context: Context) {
      * version replaces the old file instead, which is how an application is
      * updated.
      */
-    fun import(uri: Uri): Import {
+    fun import(uri: Uri, replace: Boolean = false, accept: (File) -> Boolean = { true }): Import {
         val directory = GuestStorage.root()
         if (!directory.isDirectory && !directory.mkdirs()) {
             return Import.Unreadable
@@ -98,13 +98,18 @@ class Library(private val context: Context) {
             return Import.Unreadable
         }
 
+        // A8 x64: the caller's own check comes before anything is replaced.
+        if (!accept(incoming)) {
+            incoming.delete()
+            return Import.Unreadable
+        }
         val parsed = inspect(incoming.absolutePath) ?: run {
             incoming.delete()
             return Import.Unreadable
         }
 
         val existing = scan().filter { it.packageName == parsed.packageName }
-        if (existing.any { it.version == parsed.version }) {
+        if (!replace && existing.any { it.version == parsed.version }) {
             incoming.delete()
             return Import.Duplicate(parsed)
         }

@@ -746,6 +746,7 @@ object GuestDex {
         val raw = buildString {
             append(CACHE_VERSION).append('|')
             append("a8.").append(dev.armbat.a8.A8Dex.VERSION).append('|')
+            append(dev.armbat.a8.A8Setup.folder().path).append('|')
             append(packageName).append('|')
             append(data.absolutePath).append('|')
             append(obb.absolutePath).append('|')
@@ -1466,7 +1467,15 @@ object GuestDex {
         // inside the folder is matched first and left alone, or it would end up
         // nested inside itself.
         val external = GuestStorage.root().absolutePath
-        return listOf(
+        // A8 x64: the user's Gameloft folder is used where it is. First in the
+        // list, so it wins over the general rule for the storage root.
+        val gameloft = if (dev.armbat.a8.A8.isGame(packageName)) {
+            val folder = dev.armbat.a8.A8Setup.folder().path
+            listOf("/storage/emulated/0/gameloft" to folder, "/sdcard/gameloft" to folder)
+        } else {
+            emptyList()
+        }
+        return gameloft + listOf(
             // A guest that asks the kernel what its CPU can do from Java reads
             // this process's /proc/cpuinfo, which describes the phone's AArch64
             // core: an architecture of 8 and a Features line without "vfp".

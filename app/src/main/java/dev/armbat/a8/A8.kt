@@ -32,10 +32,11 @@ object A8 {
         prefs(context).getBoolean(KEY_BONUS, true)
 
     fun setMaxBonus(context: Context, on: Boolean) {
-        prefs(context).edit().putBoolean(KEY_BONUS, on).apply()
+        prefs(context).edit().putBoolean(KEY_BONUS, on).commit()
     }
 
-    private fun prefs(context: Context) =
+    /** Written with commit(): the game reads them from a process of its own. */
+    internal fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /**

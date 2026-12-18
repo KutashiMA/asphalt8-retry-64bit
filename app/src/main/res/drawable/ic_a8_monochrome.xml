@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A8 x64: three chevrons, inside the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.35" android:pathData="M27,34h10l14,20l-14,20h-10l14,-20z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.65" android:pathData="M42,34h10l14,20l-14,20h-10l14,-20z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M57,34h10l14,20l-14,20h-10l14,-20z" />
+</vector>

@@ -1966,6 +1966,12 @@ class GuestLauncher(private val host: Activity) {
         // runtime answers /data/data/<package> and /sdcard/Android/{data,obb}/
         // <package> from them, and /sdcard in general from the container's own
         // folder, which is the root its Java half sees.
+        // A8 x64: the runtime's half of using the Gameloft folder where it is.
+        android.system.Os.setenv(
+            dev.armbat.a8.A8Setup.FOLDER_ENV,
+            if (dev.armbat.a8.A8.isGame(prepared.packageName)) dev.armbat.a8.A8Setup.folder().path else "",
+            true,
+        )
         GuestNatives.loadArchive(
             prepared.apkPath,
             host.codeCacheDir.absolutePath,

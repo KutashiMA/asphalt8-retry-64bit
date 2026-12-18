@@ -31,7 +31,7 @@ object GuestStorage {
 
     /** The folder under the shared storage root. */
     // A8 x64: its own folder, so an installed Armbat keeps its files.
-    private const val FOLDER = "A8x64"
+    const val FOLDER = "A8x64"
 
     /** Shared storage root, e.g. /storage/emulated/0. */
     @Suppress("DEPRECATION")

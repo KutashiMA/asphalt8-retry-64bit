@@ -59,7 +59,7 @@ object A8Guest {
      */
     @JvmStatic
     fun startActivityForResult(activity: Activity, intent: Intent, requestCode: Int) {
-        val data = File(GuestStorage.root(), "gameloft/games/GloftA8HP").path
+        val data = A8Setup.gameDir().path
         activity.getSharedPreferences("GamePrefs", Context.MODE_PRIVATE)
             .edit().putString("SDFolder", data).commit()
         ArmbatLog.i(TAG, "game data: $data")

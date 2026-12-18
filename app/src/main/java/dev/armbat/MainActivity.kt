@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import dev.armbat.a8.A8Home
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalContext
@@ -73,6 +74,9 @@ class MainActivity : ComponentActivity() {
         data object About : Screen
         data object Apps : Screen
     }
+
+    /** A8 x64: returns to the foreground, for [A8Home] to read its state again. */
+    private var resumes by androidx.compose.runtime.mutableIntStateOf(0)
 
     private lateinit var guest: GuestLauncher
     private lateinit var library: Library
@@ -161,7 +165,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             pendingImport = viewArchive(intent)
         }
-        setContent { Shell() }
+        setContent { A8Home(library, resumes) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -200,7 +204,8 @@ class MainActivity : ComponentActivity() {
         storageReady = GuestStorage.isAvailable()
         guest.resume()
         keepScreenOn()
-        hideSystemNav()
+        // A8 x64: A8Home is an ordinary screen, so the system bars stay.
+        resumes++
         onResumed?.invoke()
     }
 
@@ -248,7 +253,6 @@ class MainActivity : ComponentActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         ArmbatLog.i("Armbat", "host focus: $hasFocus")
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideSystemNav()
     }
 
     /**
@@ -361,7 +365,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun showLibrary() {
         intent?.removeExtra(EXTRA_LAUNCH)
-        setContent { Shell() }
+        setContent { A8Home(library, resumes) }
     }
 
     /**

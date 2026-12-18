@@ -140,7 +140,7 @@ fun SearchBar(
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (query.isEmpty()) {
                     Text(
-                        stringResource(R.string.app_name),
+                        "Armbat",
                         color = HoloText.copy(alpha = 0.95f),
                         fontSize = 18.sp,
                         lineHeight = 22.sp,
@@ -944,12 +944,6 @@ fun PackageSettingsScreen(app: ApkInfo, onBack: () -> Unit, onSilence: () -> Uni
         mutableStateOf(GuestNetwork.enabled(context, app.packageName))
     }
     var networkOpen by remember(app.packageName) { mutableStateOf(false) }
-    // A8 x64: the game's daily bonus switch.
-    var maxBonus by remember(app.packageName) { mutableStateOf(dev.armbat.a8.A8.maxBonus(context)) }
-    // A8 x64: copying the user's Gameloft folder, as a status line (null when idle).
-    var gameloftStatus by remember(app.packageName) { mutableStateOf<String?>(null) }
-    var gameloftReady by remember(app.packageName) { mutableStateOf(dev.armbat.a8.A8Setup.isReady()) }
-    var gameloftBusy by remember(app.packageName) { mutableStateOf(false) }
     var frameworkShown by remember(app.packageName) {
         mutableStateOf(GuestServicesFramework.shown(context, app.packageName))
     }
@@ -1077,57 +1071,6 @@ fun PackageSettingsScreen(app: ApkInfo, onBack: () -> Unit, onSilence: () -> Uni
                     ),
                     onClick = { networkOpen = true },
                 )
-                if (dev.armbat.a8.A8.isGame(app.packageName)) {
-                    HoloDivider()
-                    val gameloftSource = remember(gameloftReady) { dev.armbat.a8.A8Setup.findSource() }
-                    val copying = stringResource(R.string.a8_gameloft_copying)
-                    val failed = stringResource(R.string.a8_gameloft_failed)
-                    SettingsRow(
-                        title = stringResource(R.string.a8_gameloft),
-                        summary = gameloftStatus ?: when {
-                            gameloftReady -> stringResource(R.string.a8_gameloft_ready)
-                            gameloftSource != null -> stringResource(R.string.a8_gameloft_copy, gameloftSource.absolutePath)
-                            else -> stringResource(R.string.a8_gameloft_missing)
-                        },
-                        onClick = {
-                            val source = gameloftSource
-                            if (source != null && !gameloftBusy) {
-                                gameloftBusy = true
-                                val main = android.os.Handler(android.os.Looper.getMainLooper())
-                                gameloftStatus = copying.format(0)
-                                Thread({
-                                    var shown = -1
-                                    val result = runCatching {
-                                        dev.armbat.a8.A8Setup.copy(source) { done, total ->
-                                            val percent = if (total > 0) (done * 100 / total).toInt() else 100
-                                            if (percent != shown) {
-                                                shown = percent
-                                                main.post { gameloftStatus = copying.format(percent) }
-                                            }
-                                        }
-                                    }
-                                    main.post {
-                                        gameloftStatus = if (result.isSuccess) null else failed.format(result.exceptionOrNull()?.message ?: "")
-                                        gameloftReady = dev.armbat.a8.A8Setup.isReady()
-                                        gameloftBusy = false
-                                    }
-                                }, "a8-gameloft-copy").start()
-                            }
-                        },
-                    )
-                    HoloDivider()
-                    // A8 x64: the bonus tier the engine reports; takes effect on the next launch.
-                    SettingsRow(
-                        title = stringResource(R.string.a8_bonus),
-                        summary = stringResource(
-                            if (maxBonus) R.string.a8_bonus_on else R.string.a8_bonus_off,
-                        ),
-                        onClick = {
-                            maxBonus = !maxBonus
-                            dev.armbat.a8.A8.setMaxBonus(context, maxBonus)
-                        },
-                    )
-                }
                 if (overrideCount > 0) {
                     HoloDivider()
                     SettingsRow(
@@ -2419,7 +2362,7 @@ fun AboutScreen(appCount: Int, version: String, onBack: () -> Unit = {}) {
                 AppMark()
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    stringResource(R.string.app_name),
+                    "Armbat",
                     color = HoloText,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
