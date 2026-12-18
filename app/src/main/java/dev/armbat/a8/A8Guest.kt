@@ -8,6 +8,8 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import dev.armbat.ArmbatLog
+import dev.armbat.GuestStorage
+import java.io.File
 import java.lang.reflect.Field
 
 /**
@@ -17,6 +19,9 @@ import java.lang.reflect.Field
  */
 object A8Guest {
     private const val TAG = "A8"
+
+    /** The mod's settings, one digit each; the first is "don't show again". */
+    private const val MOD_SETTINGS = "unlzM21mBHz1bPBRu74x.txt"
 
     /**
      * Toast posts a window under the context's package. The guest's context
@@ -45,9 +50,19 @@ object A8Guest {
      * The game starts its installer from inside onCreate. The container
      * attaches the child once the parent is up, so the start is posted to the
      * next turn of the main loop instead.
+     *
+     * The folder of the game data is settled first. Left to itself, the
+     * installer takes the first folder that is not empty, starting with
+     * getExternalFilesDir(). Here that is the same folder as the game's private
+     * files, so it would win over gameloft/ and the engine would not find its
+     * data. The installer keeps a choice that is already saved.
      */
     @JvmStatic
     fun startActivityForResult(activity: Activity, intent: Intent, requestCode: Int) {
+        val data = File(GuestStorage.root(), "gameloft/games/GloftA8HP").path
+        activity.getSharedPreferences("GamePrefs", Context.MODE_PRIVATE)
+            .edit().putString("SDFolder", data).commit()
+        ArmbatLog.i(TAG, "game data: $data")
         Handler(Looper.getMainLooper()).postDelayed({
             activity.startActivityForResult(intent, requestCode)
         }, 300)
@@ -57,10 +72,23 @@ object A8Guest {
      * The mod's "Car Unlocking (Tier)" message box. Its OK button finishes the
      * installer before the game is started, which ends the whole game, so the
      * box is not shown.
+     *
+     * Skipping it is not enough. Once the engine is loaded the installer reads
+     * the first digit of the mod's settings file: 1 ("don't show again") makes
+     * it finish by itself, 0 makes it wait for the box's OK. So the digit is
+     * set here, as ticking the box would.
      */
     @JvmStatic
     fun infoBox(context: Context) {
-        ArmbatLog.i(TAG, "info box skipped")
+        val settings = File(GuestStorage.externalFilesDir(A8.PACKAGE), MOD_SETTINGS)
+        runCatching {
+            val flags = if (settings.isFile) settings.readText() else ""
+            settings.writeText("1" + flags.drop(1).ifEmpty { "0000" })
+        }.onSuccess {
+            ArmbatLog.i(TAG, "info box skipped")
+        }.onFailure {
+            ArmbatLog.w(TAG, "info box: could not save the setting: $it")
+        }
     }
 
     /**
@@ -78,6 +106,18 @@ object A8Guest {
             field.isAccessible = true
             field.get(owner)
         }.getOrNull() ?: arrayOfNulls<Any>(2)
+    }
+
+    /** The matching write: nothing to write back when the field is hidden. */
+    @JvmStatic
+    fun setValue(field: Field?, owner: Any?, value: Any?) {
+        if (field == null) {
+            return
+        }
+        runCatching {
+            field.isAccessible = true
+            field.set(owner, value)
+        }
     }
 }
 

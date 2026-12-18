@@ -140,7 +140,7 @@ fun SearchBar(
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (query.isEmpty()) {
                     Text(
-                        "Armbat",
+                        stringResource(R.string.app_name),
                         color = HoloText.copy(alpha = 0.95f),
                         fontSize = 18.sp,
                         lineHeight = 22.sp,
@@ -2419,7 +2419,7 @@ fun AboutScreen(appCount: Int, version: String, onBack: () -> Unit = {}) {
                 AppMark()
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "Armbat",
+                    stringResource(R.string.app_name),
                     color = HoloText,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,

@@ -60,7 +60,7 @@ open class GuestService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notification = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_guest)
-            .setContentTitle("Armbat")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.guest_notification_text))
             .setOngoing(true)
             .setShowWhen(false)

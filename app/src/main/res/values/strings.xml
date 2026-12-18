@@ -32,7 +32,7 @@
     <string name="wallpaper_set">SET WALLPAPER</string>
     <string name="wallpaper_pick_image">Pick image</string>
     <string name="version_label">Version</string>
-    <string name="about_description">Runs 32-bit ARM applications on 64-bit Android.</string>
+    <string name="about_description">Runs the Asphalt 8 Retry mod on 64-bit-only Android. Built on Armbat by dima-xd (Apache-2.0), which runs 32-bit ARM applications on 64-bit Android.</string>
     <string name="section_links">LINKS</string>
     <string name="section_support">SUPPORT</string>
     <string name="link_website">Website</string>
@@ -142,7 +142,7 @@
     <string name="update_now">UPDATE</string>
     <string name="update_later">LATER</string>
     <string name="install_permission_title">Allow installing updates</string>
-    <string name="install_permission_detail">Allow Armbat to install unknown apps in the system settings, then choose UPDATE again.</string>
+    <string name="install_permission_detail">Allow A8 x64 to install unknown apps in the system settings, then choose UPDATE again.</string>
     <string name="silence">Bypass checks</string>
     <string name="silence_state_default">Default</string>
     <string name="silence_state_edited">Custom file</string>

@@ -99,7 +99,7 @@ fun LaunchScreen(
             }
             Spacer(Modifier.height(18.dp))
             Text(
-                label ?: "Armbat",
+                label ?: stringResource(R.string.app_name),
                 color = HoloText,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Normal,

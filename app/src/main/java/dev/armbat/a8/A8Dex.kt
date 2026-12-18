@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReferenc
  */
 object A8Dex {
     /** Part of the dex cache key: raise it whenever a rule changes. */
-    const val VERSION = 1
+    const val VERSION = 2
 
     private const val GUEST = "Ldev/armbat/a8/A8Guest;"
     private const val HOST_TOAST = "Ldev/armbat/a8/HostToast;"
@@ -61,6 +61,9 @@ object A8Dex {
         Rule("Luk/co/chrisjenx/calligraphy/ReflectionUtils;", "getValue",
             listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;"),
             "getValue", listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;"), "Ljava/lang/Object;"),
+        Rule("Luk/co/chrisjenx/calligraphy/ReflectionUtils;", "setValue",
+            listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;", "Ljava/lang/Object;"),
+            "setValue", listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;", "Ljava/lang/Object;"), "V"),
     )
 
     fun rewrite(instruction: Instruction): Instruction? {
