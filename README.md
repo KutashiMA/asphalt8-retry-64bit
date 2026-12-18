@@ -26,7 +26,9 @@ Newer phones have dropped support for 32-bit apps, and Asphalt 8 Retry is a 32-b
 
 After that the app opens straight on the Play button.
 
-<!-- screenshots -->
+| Folder | APK | Options | Save |
+|:---:|:---:|:---:|:---:|
+| ![Gameloft folder](screenshots/1-folder.png) | ![Retry APK](screenshots/2-apk.png) | ![Options](screenshots/3-options.png) | ![Saved progress](screenshots/4-save.png) |
 
 ## Options
 
