@@ -388,6 +388,8 @@ object GuestDex {
         // reference table. See [repairReference]. The rewriter can visit the same
         // instruction more than once, so count the references, not the visits.
         val brokenReferences = mutableSetOf<String>()
+        // A8 x64: the game's own call redirects (see dev.armbat.a8.A8Dex).
+        val game = dev.armbat.a8.A8.isGame(packageName)
         val rewriter = DexRewriter(object : RewriterModule() {
             override fun getInstructionRewriter(rewriters: Rewriters): Rewriter<Instruction> {
                 // Track uninitialized DexClassLoader allocations by register.
@@ -473,6 +475,9 @@ object GuestDex {
                                     return repaired
                                 }
                             }
+                        }
+                        if (game) {
+                            dev.armbat.a8.A8Dex.rewrite(instruction)?.let { return it }
                         }
                         presentation(instruction)?.let { return it }
                         connectivityQuery(instruction)?.let { return it }
@@ -740,6 +745,7 @@ object GuestDex {
     ): String {
         val raw = buildString {
             append(CACHE_VERSION).append('|')
+            append("a8.").append(dev.armbat.a8.A8Dex.VERSION).append('|')
             append(packageName).append('|')
             append(data.absolutePath).append('|')
             append(obb.absolutePath).append('|')

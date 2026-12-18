@@ -180,14 +180,19 @@ class GuestLauncher(private val host: Activity) {
 
         override fun findResource(name: String): URL? {
             if (name.startsWith("assets/")) {
-                val present = runCatching {
-                    ZipFile(apkPath).use { it.getEntry(name) != null }
-                }.getOrDefault(false)
-                if (present) {
-                    return URL("jar:$archive!/$name")
-                }
+                inArchive(name)?.let { return it }
             }
-            return super.findResource(name)
+            // A8 x64: any other entry of the archive too, after the dex path.
+            // The Asphalt 8 mod reads META-INF/CERT.RSA through its class
+            // loader to check its own signature and waits forever without it.
+            return super.findResource(name) ?: inArchive(name.removePrefix("/"))
+        }
+
+        private fun inArchive(name: String): URL? {
+            val present = runCatching {
+                ZipFile(apkPath).use { it.getEntry(name) != null }
+            }.getOrDefault(false)
+            return if (present) URL("jar:$archive!/$name") else null
         }
 
         /**
@@ -1282,6 +1287,9 @@ class GuestLauncher(private val host: Activity) {
         val requestCode: Int,
     ) {
         var started = false
+
+        /** A8 x64: onPostCreate has run (once, after the first onStart). */
+        var postCreated = false
         var resumed = false
 
         /**
@@ -2533,8 +2541,16 @@ class GuestLauncher(private val host: Activity) {
         return hosted
     }
 
-    private fun startHosted(hosted: Hosted) {        lifecycle(hosted.activity, "onStart")
+    private fun startHosted(hosted: Hosted) {
+        lifecycle(hosted.activity, "onStart")
         hosted.started = true
+        // A8 x64: the platform calls onPostCreate after the first onStart and
+        // before onResume. The Asphalt 8 mod's launcher builds its intro video
+        // view there and fails in onResume without it.
+        if (!hosted.postCreated) {
+            hosted.postCreated = true
+            lifecycle(hosted.activity, "onPostCreate", null)
+        }
         ArmbatLog.i(TAG, "lifecycle: onStart returned")
     }
 
@@ -3351,12 +3367,12 @@ class GuestLauncher(private val host: Activity) {
             "onDestroy" -> fragments(activity) { it.dispatchDestroy() }
         }
         val method = when (name) {
-            "onCreate" -> Activity::class.java.getDeclaredMethod(name, android.os.Bundle::class.java)
+            "onCreate", "onPostCreate" -> Activity::class.java.getDeclaredMethod(name, android.os.Bundle::class.java)
             "onNewIntent" -> Activity::class.java.getDeclaredMethod(name, Intent::class.java)
             else -> Activity::class.java.getDeclaredMethod(name)
         }
         method.isAccessible = true
-        if (argument != null || name == "onCreate") {
+        if (argument != null || name == "onCreate" || name == "onPostCreate") {
             method.invoke(activity, argument)
         } else {
             method.invoke(activity)

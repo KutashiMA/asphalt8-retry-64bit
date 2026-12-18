@@ -24,6 +24,7 @@ class ArmbatApp : Application() {
         installCrashHandler()
         installExitRecorder()
         GuestPendingIntents.host = this
+        dev.armbat.a8.A8.app = this
     }
 
     /**

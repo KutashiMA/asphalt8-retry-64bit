@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Armbat</string>
+    <string name="app_name">A8 x64</string>
 
     <string name="search_hint">Search</string>
     <string name="empty_title">NO APPS</string>
@@ -149,6 +149,16 @@
     <string name="silence_state_off">Off</string>
     <string name="network">Network</string>
     <string name="network_on">Internet</string>
+    <!-- A8 x64 -->
+    <string name="a8_bonus">Daily bonus always Day 5 (+100%)</string>
+    <string name="a8_bonus_on">On (Recommended)</string>
+    <string name="a8_gameloft">Gameloft folder</string>
+    <string name="a8_gameloft_ready">Ready</string>
+    <string name="a8_gameloft_copy">Tap to copy it from %1$s (your original stays where it is)</string>
+    <string name="a8_gameloft_missing">Not found: put your gameloft folder in the phone\'s internal storage, then come back</string>
+    <string name="a8_gameloft_copying">Copying: %1$d%%</string>
+    <string name="a8_gameloft_failed">Copy failed: %1$s. Tap to try again</string>
+    <string name="a8_bonus_off">Off: the normal streak, back to Day 1 after a missed day</string>
     <string name="network_off">Offline</string>
     <string name="services_framework" translatable="false">Google Services Framework</string>
     <string name="services_framework_hidden">Hidden</string>

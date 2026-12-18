@@ -99,6 +99,8 @@ internal object GuestNatives {
      */
     @JvmStatic
     fun load(path: String) {
+        // A8 x64: the Asphalt 8 engine is patched on disk before it is mapped.
+        dev.armbat.a8.A8.patchEngine(dev.armbat.a8.A8.app, path)
         // Held as Runtime.load0, which this replaces, holds it. System.loadLibrary
         // holds the same monitor, so the two loads cannot deadlock on each other.
         val answer = synchronized(Runtime.getRuntime()) { loadFromPath(path) }

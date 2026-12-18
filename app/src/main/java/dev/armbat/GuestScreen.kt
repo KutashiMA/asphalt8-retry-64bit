@@ -96,7 +96,9 @@ object GuestScreen {
         if (packageName != null) {
             resolutionOverride(context, packageName)?.let { return it }
         }
-        return Resolution.of(prefs(context).getString(KEY_RESOLUTION, null)) ?: Resolution.AUTO
+        // A8 x64: the panel's own size unless the user picked another one. The
+        // game sizes its buffer and scales touches from the real display size.
+        return Resolution.of(prefs(context).getString(KEY_RESOLUTION, null)) ?: Resolution.NATIVE
     }
 
     /** The size chosen for this package alone, or null when it follows the global one. */
