@@ -388,7 +388,7 @@ object GuestDex {
         // reference table. See [repairReference]. The rewriter can visit the same
         // instruction more than once, so count the references, not the visits.
         val brokenReferences = mutableSetOf<String>()
-        // A8 x64: the game's own call redirects (see dev.armbat.a8.A8Dex).
+        // A8 Retry 64: the game's own call redirects (see dev.armbat.a8.A8Dex).
         val game = dev.armbat.a8.A8.isGame(packageName)
         val rewriter = DexRewriter(object : RewriterModule() {
             override fun getInstructionRewriter(rewriters: Rewriters): Rewriter<Instruction> {
@@ -1467,7 +1467,7 @@ object GuestDex {
         // inside the folder is matched first and left alone, or it would end up
         // nested inside itself.
         val external = GuestStorage.root().absolutePath
-        // A8 x64: the user's Gameloft folder is used where it is. First in the
+        // A8 Retry 64: the user's Gameloft folder is used where it is. First in the
         // list, so it wins over the general rule for the storage root.
         val gameloft = if (dev.armbat.a8.A8.isGame(packageName)) {
             val folder = dev.armbat.a8.A8Setup.folder().path

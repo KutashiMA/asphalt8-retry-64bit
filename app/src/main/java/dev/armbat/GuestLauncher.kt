@@ -182,7 +182,7 @@ class GuestLauncher(private val host: Activity) {
             if (name.startsWith("assets/")) {
                 inArchive(name)?.let { return it }
             }
-            // A8 x64: any other entry of the archive too, after the dex path.
+            // A8 Retry 64: any other entry of the archive too, after the dex path.
             // The Asphalt 8 mod reads META-INF/CERT.RSA through its class
             // loader to check its own signature and waits forever without it.
             return super.findResource(name) ?: inArchive(name.removePrefix("/"))
@@ -1288,7 +1288,7 @@ class GuestLauncher(private val host: Activity) {
     ) {
         var started = false
 
-        /** A8 x64: onPostCreate has run (once, after the first onStart). */
+        /** A8 Retry 64: onPostCreate has run (once, after the first onStart). */
         var postCreated = false
         var resumed = false
 
@@ -1966,7 +1966,7 @@ class GuestLauncher(private val host: Activity) {
         // runtime answers /data/data/<package> and /sdcard/Android/{data,obb}/
         // <package> from them, and /sdcard in general from the container's own
         // folder, which is the root its Java half sees.
-        // A8 x64: the runtime's half of using the Gameloft folder where it is.
+        // A8 Retry 64: the runtime's half of using the Gameloft folder where it is.
         android.system.Os.setenv(
             dev.armbat.a8.A8Setup.FOLDER_ENV,
             if (dev.armbat.a8.A8.isGame(prepared.packageName)) dev.armbat.a8.A8Setup.folder().path else "",
@@ -2550,7 +2550,7 @@ class GuestLauncher(private val host: Activity) {
     private fun startHosted(hosted: Hosted) {
         lifecycle(hosted.activity, "onStart")
         hosted.started = true
-        // A8 x64: the platform calls onPostCreate after the first onStart and
+        // A8 Retry 64: the platform calls onPostCreate after the first onStart and
         // before onResume. The Asphalt 8 mod's launcher builds its intro video
         // view there and fails in onResume without it.
         if (!hosted.postCreated) {

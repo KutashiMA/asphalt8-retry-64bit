@@ -98,7 +98,7 @@ class Library(private val context: Context) {
             return Import.Unreadable
         }
 
-        // A8 x64: the caller's own check comes before anything is replaced.
+        // A8 Retry 64: the caller's own check comes before anything is replaced.
         if (!accept(incoming)) {
             incoming.delete()
             return Import.Unreadable

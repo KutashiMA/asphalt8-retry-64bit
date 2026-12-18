@@ -1,3 +1,14 @@
+A8 Retry 64 (Asphalt 8 Retry 64-bit, unofficial)
+Copyright 2026 KutashiMA
+
+A modified version of Armbat (https://github.com/dima-xd/armbat), based on its
+commit ea60cc7 and licensed under the same Apache License, Version 2.0. Changes
+in Armbat's own files are marked "A8 Retry 64"; the new code is in
+app/src/main/java/dev/armbat/a8. Armbat's author is not involved in this
+project. Armbat's own notice follows unchanged.
+
+================================================================================
+
 Armbat
 Copyright 2026 dima-xd
 

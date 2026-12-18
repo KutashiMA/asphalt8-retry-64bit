@@ -1276,7 +1276,7 @@ struct GuestContainer::Impl {
         const std::string guest_shared_root = shared_root;
         const std::string host_shared_dir =
             guest_shared_root.empty() ? std::string() : guest_shared_root + "/";
-        // A8 x64: the user's own Gameloft folder, used where it is (A8Setup.kt).
+        // A8 Retry 64: the user's own Gameloft folder, used where it is (A8Setup.kt).
         // It usually lies outside the container's folder, so it needs a rule of
         // its own before the general one for the shared storage.
         const char* const gameloft_env = std::getenv("A8_GAMELOFT");

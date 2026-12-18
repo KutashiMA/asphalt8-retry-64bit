@@ -24,6 +24,7 @@ class ArmbatApp : Application() {
         installCrashHandler()
         installExitRecorder()
         GuestPendingIntents.host = this
+        // A8 Retry 64: its settings are read where no context is at hand.
         dev.armbat.a8.A8.app = this
     }
 

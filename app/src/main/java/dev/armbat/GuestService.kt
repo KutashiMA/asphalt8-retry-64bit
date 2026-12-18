@@ -60,6 +60,7 @@ open class GuestService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notification = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_guest)
+            // A8 Retry 64: the application's own name.
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.guest_notification_text))
             .setOngoing(true)

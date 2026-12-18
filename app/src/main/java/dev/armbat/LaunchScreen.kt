@@ -99,6 +99,7 @@ fun LaunchScreen(
             }
             Spacer(Modifier.height(18.dp))
             Text(
+                // A8 Retry 64: the application's own name.
                 label ?: stringResource(R.string.app_name),
                 color = HoloText,
                 fontSize = 18.sp,

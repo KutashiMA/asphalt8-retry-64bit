@@ -30,12 +30,12 @@ android {
     }
 
     defaultConfig {
-        // A8 x64: its own package, so it installs beside Armbat and never takes its updates.
+        // A8 Retry 64: its own package, so it installs beside Armbat and never takes its updates.
         applicationId = "io.github.a8x64"
         minSdk = 31
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.2.1-a8x64-1"
+        versionCode = 9
+        versionName = "1.0.0"
         ndk {
             abiFilters += "arm64-v8a"
         }

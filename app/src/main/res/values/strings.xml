@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">A8 x64</string>
+    <string name="app_name">A8 Retry 64</string>
 
     <string name="search_hint">Search</string>
     <string name="empty_title">NO APPS</string>
@@ -142,14 +142,14 @@
     <string name="update_now">UPDATE</string>
     <string name="update_later">LATER</string>
     <string name="install_permission_title">Allow installing updates</string>
-    <string name="install_permission_detail">Allow A8 x64 to install unknown apps in the system settings, then choose UPDATE again.</string>
+    <string name="install_permission_detail">Allow A8 Retry 64 to install unknown apps in the system settings, then choose UPDATE again.</string>
     <string name="silence">Bypass checks</string>
     <string name="silence_state_default">Default</string>
     <string name="silence_state_edited">Custom file</string>
     <string name="silence_state_off">Off</string>
     <string name="network">Network</string>
     <string name="network_on">Internet</string>
-    <!-- A8 x64 -->
+    <!-- A8 Retry 64 -->
     <string name="a8_game_name">Asphalt 8 Retry</string>
     <string name="a8_play">Play</string>
     <string name="a8_settings">Settings</string>
@@ -157,7 +157,7 @@
     <string name="a8_done">Done</string>
     <string name="a8_change">Change</string>
     <string name="a8_access_title">Allow access to files</string>
-    <string name="a8_access_text">The game reads its data from your Gameloft folder and keeps its saves in the phone\'s storage. On the next page, turn on file access for A8 x64, then come back here. No other permission is needed.</string>
+    <string name="a8_access_text">The game reads its data from your Gameloft folder and keeps its saves in the phone\'s storage. On the next page, turn on file access for A8 Retry 64, then come back here. No other permission is needed.</string>
     <string name="a8_access_button">Open the Android page</string>
     <string name="a8_folder_title">Gameloft folder</string>
     <string name="a8_folder_text">Choose the gameloft folder that came with your copy of the mod. It is used where it is, so nothing is copied. Keep it on the phone: the game needs it every time, and stores its save backups in it.</string>
@@ -185,7 +185,7 @@
     <string name="a8_save_use">Use this save</string>
     <string name="a8_save_new">Start a new game</string>
     <string name="a8_save_failed">The save could not be copied: %1$s</string>
-    <string name="a8_about">A8 x64 %1$s. Built on Armbat by dima-xd (Apache-2.0). Not affiliated with Gameloft or the makers of the Retry mod.</string>
+    <string name="a8_about">A8 Retry 64 %1$s. Built on Armbat by dima-xd (Apache-2.0). Not affiliated with Gameloft or the makers of the Retry mod.</string>
     <string name="a8_internal_storage">Internal storage</string>
     <string name="a8_bonus">Daily bonus always Day 5 (+100%)</string>
     <string name="a8_bonus_on">On (Recommended)</string>

@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
         data object Apps : Screen
     }
 
-    /** A8 x64: returns to the foreground, for [A8Home] to read its state again. */
+    /** A8 Retry 64: returns to the foreground, for [A8Home] to read its state again. */
     private var resumes by androidx.compose.runtime.mutableIntStateOf(0)
 
     private lateinit var guest: GuestLauncher
@@ -204,7 +204,7 @@ class MainActivity : ComponentActivity() {
         storageReady = GuestStorage.isAvailable()
         guest.resume()
         keepScreenOn()
-        // A8 x64: A8Home is an ordinary screen, so the system bars stay.
+        // A8 Retry 64: A8Home is an ordinary screen, so the system bars stay.
         resumes++
         onResumed?.invoke()
     }

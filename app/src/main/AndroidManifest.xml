@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        A8 x64 runs one game, and that game works without any permission that
+        A8 Retry 64 runs one game, and that game works without any permission that
         shows a dialog. Upstream declares camera, microphone, location, contacts,
         phone, media and Bluetooth for guests in general; a permission missing
         here is never asked for and the guest reads it as denied.
