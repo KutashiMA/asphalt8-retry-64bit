@@ -19,12 +19,12 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReferenc
  * container rewrites the archive's dex (GuestDex.rewrite) and only for [A8.PACKAGE].
  *
  * Every rule swaps one call for a call with the same registers, so no code
- * moves and no branch changes. Each call named here has a single call site in
- * the mod's dex, so matching the call is as precise as matching the method.
+ * moves and no branch changes. Every call of a method named here is meant, so
+ * matching the call is as precise as matching the method.
  */
 object A8Dex {
     /** Part of the dex cache key: raise it whenever a rule changes. */
-    const val VERSION = 2
+    const val VERSION = 3
 
     private const val GUEST = "Ldev/armbat/a8/A8Guest;"
     private const val HOST_TOAST = "Ldev/armbat/a8/HostToast;"
@@ -57,6 +57,9 @@ object A8Dex {
         // GameInstaller: the mod's info box that ends the game.
         Rule("Lcom/saveload/A8R/DU;", "aTKQ6MGhy5avAzmiSN7s", listOf(CONTEXT),
             "infoBox", listOf(CONTEXT), "V"),
+        // The mod's unzip, which never closes the archives it then deletes.
+        Rule("Lcom/saveload/A8R/MainActivity;", "EGnGnoFwzNQhHc2QhA1z", listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            "unzip", listOf("Ljava/lang/String;", "Ljava/lang/String;"), "V"),
         // Calligraphy and the hidden LayoutInflater field.
         Rule("Luk/co/chrisjenx/calligraphy/ReflectionUtils;", "getValue",
             listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;"),

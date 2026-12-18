@@ -10,6 +10,8 @@ import android.widget.Toast
 import dev.armbat.ArmbatLog
 import dev.armbat.GuestStorage
 import java.io.File
+import java.io.IOException
+import java.util.zip.ZipFile
 import java.lang.reflect.Field
 
 /**
@@ -88,6 +90,34 @@ object A8Guest {
             ArmbatLog.i(TAG, "info box skipped")
         }.onFailure {
             ArmbatLog.w(TAG, "info box: could not save the setting: $it")
+        }
+    }
+
+    /**
+     * The mod's own unzip, except that it closes the archive. On every start the
+     * mod unpacks five archives in its temp folder, never closes them and then
+     * deletes them, which leaves the closing to the garbage collector. That
+     * folder is on the shared storage here, where closing a deleted file fails
+     * with EIO, and ART ends the process when that happens in the collector's
+     * thread: the game quit around PLAY, or not, depending on when the
+     * collector ran.
+     */
+    @JvmStatic
+    fun unzip(archive: String, directory: String) {
+        try {
+            ZipFile(archive).use { extract(it, directory) }
+        } catch (error: IOException) {
+            ArmbatLog.w(TAG, "unzip $archive: $error")
+        }
+    }
+
+    private fun extract(zip: ZipFile, directory: String) {
+        for (entry in zip.entries()) {
+            val file = File(directory, entry.name)
+            file.parentFile?.mkdirs()
+            zip.getInputStream(entry).use { input ->
+                file.outputStream().use { input.copyTo(it, 1 shl 16) }
+            }
         }
     }
 
