@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.a8x64"
         minSdk = 31
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.0.0"
+        versionCode = 10
+        versionName = "1.0.1"
         ndk {
             abiFilters += "arm64-v8a"
         }

@@ -1,6 +1,7 @@
 package dev.armbat.a8
 
 import android.app.Activity
+import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -120,6 +121,20 @@ object A8Guest {
             }
         }
     }
+
+    /** The game's Application, set once it is attached (GuestLauncher). */
+    @Volatile
+    @JvmField
+    var application: Application? = null
+
+    /**
+     * The platform answers with this process's Application, the container's,
+     * and the mod looks there for files that are in its own APK. Every option
+     * that unpacks one (natural colours, bokeh, music, plates, the data update)
+     * then ended the game with a FileNotFoundException.
+     */
+    @JvmStatic
+    fun currentApplication(): Application? = application ?: A8.app?.applicationContext as? Application
 
     /**
      * Calligraphy reads LayoutInflater.mConstructorArgs, a field this Android

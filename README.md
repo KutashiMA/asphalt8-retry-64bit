@@ -38,6 +38,7 @@ Always on:
 
 - The game runs at your screen's full resolution.
 - A save made on another phone works. The game normally rejects it.
+- Controllers work, in the menus and in races.
 
 ## Your saves
 

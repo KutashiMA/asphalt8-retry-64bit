@@ -3106,6 +3106,42 @@ class GuestLauncher(private val host: Activity) {
         return true
     }
 
+    private var padReported = false
+
+    private fun reportPad(device: InputDevice?, handled: Boolean) {
+        if (!padReported) {
+            padReported = true
+            ArmbatLog.i(TAG, "input: first controller event from ${device?.name} handled=$handled")
+        }
+    }
+
+    /**
+     * A8 Retry 64: a key of a controller or a keyboard. The archive's activity
+     * is not the platform's focused window, so nothing but back and touches
+     * used to reach it.
+     */
+    fun dispatchKey(event: KeyEvent): Boolean {
+        val hosted = hosted ?: return false
+        if (isNativeActivity(hosted.activity) && GuestNatives.key(event)) {
+            return true
+        }
+        val handled = runCatching { hosted.activity.dispatchKeyEvent(event) }
+            .onFailure { ArmbatLog.w(TAG, "key: ${hosted.info.name}: $it") }.getOrDefault(false)
+        if (event.isFromSource(InputDevice.SOURCE_GAMEPAD)) {
+            reportPad(event.device, handled)
+        }
+        return handled
+    }
+
+    /** A8 Retry 64: the sticks, triggers and D-pad of a controller. */
+    fun dispatchJoystick(event: MotionEvent): Boolean {
+        val hosted = hosted ?: return false
+        val handled = runCatching { hosted.activity.dispatchGenericMotionEvent(event) }
+            .onFailure { ArmbatLog.w(TAG, "joystick: ${hosted.info.name}: $it") }.getOrDefault(false)
+        reportPad(event.device, handled)
+        return handled
+    }
+
     /**
      * One half of a back press, shaped the way a device reports its own back
      * key: a keyboard source and the virtual device, no characters, no repeat.
@@ -3972,6 +4008,8 @@ class GuestLauncher(private val host: Activity) {
             // The platform answers getApplicationContext() with the Application
             // from inside its own onCreate as well, so publish it before that call.
             context.guestApplication = application
+            // A8 Retry 64: the mod asks ActivityThread for it.
+            dev.armbat.a8.A8Guest.application = application
             // The dex a protector unpacks in attachBaseContext is what the
             // activity is then resolved from; onCreate may fail after that
             // (see above) without undoing it, so the failure is logged and the

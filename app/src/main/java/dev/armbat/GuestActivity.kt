@@ -9,7 +9,9 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
+import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -326,8 +328,19 @@ class GuestActivity : ComponentActivity() {
                 backKeyDelivered = false
                 return true
             }
+        } else if (guest.dispatchKey(event)) {
+            // A8 Retry 64: controllers and keyboards.
+            return true
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    /** A8 Retry 64: controller sticks and triggers. */
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (event.isFromSource(InputDevice.SOURCE_CLASS_JOYSTICK) && guest.dispatchJoystick(event)) {
+            return true
+        }
+        return super.dispatchGenericMotionEvent(event)
     }
 
     override fun onDestroy() {

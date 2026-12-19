@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReferenc
  */
 object A8Dex {
     /** Part of the dex cache key: raise it whenever a rule changes. */
-    const val VERSION = 3
+    const val VERSION = 4
 
     private const val GUEST = "Ldev/armbat/a8/A8Guest;"
     private const val HOST_TOAST = "Ldev/armbat/a8/HostToast;"
@@ -60,6 +60,9 @@ object A8Dex {
         // The mod's unzip, which never closes the archives it then deletes.
         Rule("Lcom/saveload/A8R/MainActivity;", "EGnGnoFwzNQhHc2QhA1z", listOf("Ljava/lang/String;", "Ljava/lang/String;"),
             "unzip", listOf("Ljava/lang/String;", "Ljava/lang/String;"), "V"),
+        // Where the mod finds the files packed in its own APK.
+        Rule("Landroid/app/ActivityThread;", "currentApplication", emptyList(),
+            "currentApplication", emptyList(), "Landroid/app/Application;"),
         // Calligraphy and the hidden LayoutInflater field.
         Rule("Luk/co/chrisjenx/calligraphy/ReflectionUtils;", "getValue",
             listOf("Ljava/lang/reflect/Field;", "Ljava/lang/Object;"),
